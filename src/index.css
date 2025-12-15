@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Orla App - Beach Theme Design System
+   Colors: Ocean Blue + Sandy Beige
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Orla - Beach Theme: Blue Ocean + Sandy Beige */
+    --background: 45 30% 96%; /* Light sand */
+    --foreground: 210 50% 15%; /* Deep ocean text */
+
+    --card: 45 25% 98%;
+    --card-foreground: 210 50% 15%;
+
+    --popover: 45 25% 98%;
+    --popover-foreground: 210 50% 15%;
+
+    --primary: 200 80% 45%; /* Ocean blue */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 50% 85%; /* Sandy beige */
+    --secondary-foreground: 210 50% 20%;
+
+    --muted: 200 20% 90%;
+    --muted-foreground: 210 30% 40%;
+
+    --accent: 180 60% 40%; /* Teal accent */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 85%;
+    --input: 200 20% 85%;
+    --ring: 200 80% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom Orla colors */
+    --ocean-deep: 210 70% 25%;
+    --ocean-medium: 200 70% 40%;
+    --ocean-light: 195 70% 60%;
+    --sand-dark: 35 40% 70%;
+    --sand-medium: 40 35% 80%;
+    --sand-light: 45 30% 92%;
+    --safe-green: 145 60% 45%;
+    --warning-yellow: 45 90% 55%;
+    --danger-red: 0 70% 55%;
+
+    /* Gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(210 70% 25%), hsl(200 70% 40%));
+    --gradient-beach: linear-gradient(180deg, hsl(195 70% 85%), hsl(45 30% 96%));
+    --gradient-sunset: linear-gradient(135deg, hsl(35 80% 70%), hsl(200 70% 50%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -5px hsl(200 50% 30% / 0.15);
+    --shadow-card: 0 2px 12px -3px hsl(200 50% 30% / 0.12);
+
+    /* Sidebar (keeping for compatibility) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 50% 10%;
+    --foreground: 45 25% 95%;
+
+    --card: 210 45% 15%;
+    --card-foreground: 45 25% 95%;
+
+    --popover: 210 45% 15%;
+    --popover-foreground: 45 25% 95%;
+
+    --primary: 195 70% 55%;
+    --primary-foreground: 210 50% 10%;
+
+    --secondary: 35 30% 25%;
+    --secondary-foreground: 45 25% 90%;
+
+    --muted: 210 30% 20%;
+    --muted-foreground: 200 20% 65%;
+
+    --accent: 180 50% 45%;
+    --accent-foreground: 210 50% 10%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 30% 25%;
+    --input: 210 30% 25%;
+    --ring: 195 70% 55%;
+
+    --ocean-deep: 200 60% 60%;
+    --ocean-medium: 195 60% 50%;
+    --ocean-light: 190 50% 40%;
+    --sand-dark: 35 25% 35%;
+    --sand-medium: 40 20% 25%;
+    --sand-light: 45 15% 18%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
+
+/* Animations */
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% { 
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.animate-wave {
+  animation: wave 2s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Card hover effects */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dark .glass {
+  background: rgba(30, 41, 59, 0.8);
+}
